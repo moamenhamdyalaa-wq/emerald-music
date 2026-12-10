@@ -1,8 +1,6 @@
 name: Build APK
 
 on:
-  push:
-    branches: [ main ]
   workflow_dispatch:
 
 permissions:
@@ -51,11 +49,15 @@ jobs:
           name: emerald-music-apk
           path: out/EmeraldMusic.apk
 
+      - name: Read version
+        id: ver
+        run: echo "version=$(cat build_src/app/version.txt | tr -d '\n')" >> "$GITHUB_OUTPUT"
+
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.${{ github.run_number }}
-          name: Emerald Music 1.0.${{ github.run_number }}
+          tag_name: v${{ steps.ver.outputs.version }}
+          name: Emerald Music ${{ steps.ver.outputs.version }}
           body: |
             Premium local music player - Kotlin, Jetpack Compose, Media3 ExoPlayer.
             نزّل EmeraldMusic.apk على الموبايل وافتحه للتثبيت.
