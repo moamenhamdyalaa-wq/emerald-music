@@ -51,6 +51,9 @@ fun SettingsScreen(
     bottomPadding: PaddingValues
 ) {
     val dark by prefs.darkTheme.collectAsState()
+    val lang by prefs.language.collectAsState()
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val updateState by com.emerald.music.update.UpdateManager.state.collectAsState()
     val crossfade by prefs.crossfadeMs.collectAsState()
     val scanning by repo.scanning.collectAsState()
     val lastCount by repo.lastScanCount.collectAsState()
@@ -69,7 +72,7 @@ fun SettingsScreen(
     ) {
         item {
             Text(
-                "Settings",
+                s("Settings"),
                 style = MaterialTheme.typography.headlineMedium,
                 color = MaterialTheme.colorScheme.onBackground
             )
@@ -77,24 +80,97 @@ fun SettingsScreen(
         }
 
         item {
-            SettingRow("Dark theme", "Deep black and charcoal with emerald accents") {
+            SettingRow(s("Dark theme"), s("Deep black and charcoal with emerald accents")) {
                 Switch(checked = dark, onCheckedChange = { prefs.setDarkTheme(it) })
             }
         }
 
         item {
-            SettingRow("Library", "${songs.size} songs · ${if (lastCount >= 0) "last scan found $lastCount" else "not scanned yet"}") {
+            Column(modifier = Modifier.padding(vertical = 10.dp)) {
+                Text(
+                    s("Language"),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onBackground
+                )
+                Spacer(Modifier.height(10.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    listOf("system" to s("System language"), "en" to s("English"), "ar" to s("Arabic")).forEach { pair ->
+                        val code = pair.first
+                        val selected = lang == code
+                        GlassCard(corner = 18.dp, onClick = { prefs.setLanguage(code) }) {
+                            Text(
+                                if (code == "ar") "العربية" else s(pair.second),
+                                style = MaterialTheme.typography.titleSmall,
+                                color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(horizontal = 14.dp, vertical = 9.dp)
+                            )
+                        }
+                    }
+                }
+            }
+        }
+
+        item {
+            SettingRow(
+                s("Updates"),
+                s("Version") + " " + com.emerald.music.BuildConfig.VERSION_NAME
+            ) {
+                TextButton(onClick = {
+                    scope.launch {
+                        com.emerald.music.update.UpdateManager.check(com.emerald.music.BuildConfig.VERSION_NAME)
+                    }
+                }) { Text(s("Check for updates")) }
+            }
+        }
+
+        item {
+            when (val st = updateState) {
+                is com.emerald.music.update.UpdateManager.State.Available -> Column(
+                    modifier = Modifier.padding(vertical = 6.dp)
+                ) {
+                    Text(
+                        s("New version available") + " · " + st.release.version,
+                        style = MaterialTheme.typography.titleSmall,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                    Spacer(Modifier.height(4.dp))
+                    TextButton(onClick = {
+                        scope.launch {
+                            val file = com.emerald.music.update.UpdateManager.download(
+                                context,
+                                st.release
+                            )
+                            if (file != null) {
+                                com.emerald.music.update.UpdateManager.install(context, file)
+                            }
+                        }
+                    }) { Text(s("Update now")) }
+                }
+
+                is com.emerald.music.update.UpdateManager.State.UpToDate -> Text(
+                    s("You have the latest version"),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(vertical = 6.dp)
+                )
+
+                else -> UpdateProgress(updateState)
+            }
+        }
+
+        item {
+            SettingRow(s("Library"), songsText(songs.size) + " · " + (if (lastCount >= 0) "$lastCount" else s("not scanned yet"))) {
                 TextButton(onClick = { scope.launch { repo.scan() } }, enabled = !scanning) {
-                    Text(if (scanning) "Scanning…" else "Rescan")
+                    Text(if (scanning) s("Scanning…") else s("Rescan"))
                 }
             }
         }
 
         item {
             Column(modifier = Modifier.padding(vertical = 8.dp)) {
-                Text("Crossfade", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onBackground)
+                Text(s("Crossfade"), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onBackground)
                 Text(
-                    if (crossfade == 0) "Off" else "${crossfade / 1000} seconds fade between tracks",
+                    if (crossfade == 0) s("Off") else "${crossfade / 1000} seconds fade between tracks",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -111,24 +187,24 @@ fun SettingsScreen(
         }
 
         item {
-            SettingRow("Sound studio", "Equalizer presets, bass boost, virtualizer") {
-                TextButton(onClick = onOpenEqualizer) { Text("Open") }
+            SettingRow(s("Sound studio"), s("Equalizer presets, bass boost, virtualizer")) {
+                TextButton(onClick = onOpenEqualizer) { Text(s("Open")) }
             }
         }
 
         item {
             SettingRow(
-                "Sleep timer",
-                if (sleepEnd == null) "Not running" else "Stops playback automatically"
+                s("Sleep timer"),
+                if (sleepEnd == null) "Not running" else s("Stops playback automatically")
             ) {
                 TextButton(onClick = {
                     if (sleepEnd == null) PlayerManager.startSleepTimer(30) else PlayerManager.cancelSleepTimer()
-                }) { Text(if (sleepEnd == null) "Start 30m" else "Cancel") }
+                }) { Text(if (sleepEnd == null) s("Start 30m") else s("Cancel")) }
             }
         }
 
         item {
-            SettingRow("Gapless playback", "Enabled automatically for supported formats") { Text("") }
+            SettingRow(s("Gapless playback"), s("Enabled automatically for supported formats")) { Text("") }
         }
 
         item {
@@ -181,15 +257,15 @@ fun EqualizerScreen(
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) {
-                Icon(Icons.Rounded.ArrowBack, contentDescription = "Back", tint = MaterialTheme.colorScheme.onBackground)
+                Icon(Icons.Rounded.ArrowBack, contentDescription = s("Back"), tint = MaterialTheme.colorScheme.onBackground)
             }
-            Text("Sound studio", style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.onBackground)
+            Text(s("Sound studio"), style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.onBackground)
         }
 
         if (!available) {
             Spacer(Modifier.height(16.dp))
             Text(
-                "Audio effects become available once playback starts on this device.",
+                s("Audio effects become available once playback starts on this device."),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -198,8 +274,8 @@ fun EqualizerScreen(
         Spacer(Modifier.height(10.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(modifier = Modifier.weight(1f)) {
-                Text("Equalizer", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onBackground)
-                Text(if (enabled) "On" else "Off", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(s("Equalizer"), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onBackground)
+                Text(if (enabled) s("On") else s("Off"), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Switch(checked = enabled, onCheckedChange = { AudioFx.setEnabled(it) })
         }
@@ -246,13 +322,13 @@ fun EqualizerScreen(
         }
 
         Spacer(Modifier.height(14.dp))
-        Text("Bass boost", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onBackground)
+        Text(s("Bass boost"), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onBackground)
         Slider(
             value = bass,
             onValueChange = { AudioFx.setBass(it) },
             valueRange = 0f..100f
         )
-        Text("Virtualizer", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onBackground)
+        Text(s("Virtualizer"), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onBackground)
         Slider(
             value = virtualizer,
             onValueChange = { AudioFx.setVirtualizer(it) },

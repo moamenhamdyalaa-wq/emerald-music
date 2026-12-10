@@ -112,17 +112,17 @@ fun NowPlayingScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     IconButton(onClick = onClose) {
-                        Icon(Icons.Rounded.KeyboardArrowDown, contentDescription = "Close", tint = MaterialTheme.colorScheme.onBackground, modifier = Modifier.size(28.dp))
+                        Icon(Icons.Rounded.KeyboardArrowDown, contentDescription = s("Close"), tint = MaterialTheme.colorScheme.onBackground, modifier = Modifier.size(28.dp))
                     }
                     Text(
-                        "NOW PLAYING",
+                        s("NOW PLAYING"),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.weight(1f),
                         textAlign = TextAlign.Center
                     )
                     IconButton(onClick = { showQueue = true }) {
-                        Icon(Icons.Rounded.QueueMusic, contentDescription = "Queue", tint = MaterialTheme.colorScheme.onBackground)
+                        Icon(Icons.Rounded.QueueMusic, contentDescription = s("Queue"), tint = MaterialTheme.colorScheme.onBackground)
                     }
                 }
 
@@ -153,7 +153,7 @@ fun NowPlayingScreen(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            state.title.ifBlank { "Nothing playing" },
+                            state.title.ifBlank { s("Nothing playing") },
                             style = MaterialTheme.typography.headlineSmall,
                             color = MaterialTheme.colorScheme.onBackground,
                             maxLines = 1,
@@ -161,7 +161,7 @@ fun NowPlayingScreen(
                         )
                         Spacer(Modifier.height(2.dp))
                         Text(
-                            state.artist.ifBlank { "Pick a song from your library" },
+                            state.artist.ifBlank { s("Pick a song from your library") },
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1,
@@ -172,7 +172,7 @@ fun NowPlayingScreen(
                         IconButton(onClick = { prefs.toggleFavourite(song.id) }) {
                             Icon(
                                 imageVector = if (isFav) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
-                                contentDescription = "Favourite",
+                                contentDescription = s("Favourite"),
                                 tint = if (isFav) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
@@ -184,7 +184,7 @@ fun NowPlayingScreen(
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         TrackBadge(song.qualityLabel)
                         TrackBadge(song.album)
-                        if (lyrics != null) TrackBadge("Lyrics")
+                        if (lyrics != null) TrackBadge(s("Lyrics"))
                     }
                 }
 
@@ -216,12 +216,12 @@ fun NowPlayingScreen(
                     IconButton(onClick = { PlayerManager.toggleShuffle() }) {
                         Icon(
                             Icons.Rounded.Shuffle,
-                            contentDescription = "Shuffle",
+                            contentDescription = s("Shuffle"),
                             tint = if (state.shuffle) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                     IconButton(onClick = { PlayerManager.seekBy(-10_000) }) {
-                        Icon(Icons.Rounded.Replay10, contentDescription = "Back 10s", tint = MaterialTheme.colorScheme.onBackground)
+                        Icon(Icons.Rounded.Replay10, contentDescription = s("Back 10s"), tint = MaterialTheme.colorScheme.onBackground)
                     }
                     Box(
                         modifier = Modifier
@@ -233,13 +233,13 @@ fun NowPlayingScreen(
                     ) {
                         Icon(
                             imageVector = if (state.isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
-                            contentDescription = "Play pause",
+                            contentDescription = s("Play pause"),
                             tint = Color.Black,
                             modifier = Modifier.size(38.dp)
                         )
                     }
                     IconButton(onClick = { PlayerManager.seekBy(10_000) }) {
-                        Icon(Icons.Rounded.Forward10, contentDescription = "Forward 10s", tint = MaterialTheme.colorScheme.onBackground)
+                        Icon(Icons.Rounded.Forward10, contentDescription = s("Forward 10s"), tint = MaterialTheme.colorScheme.onBackground)
                     }
                     IconButton(onClick = { PlayerManager.cycleRepeat() }) {
                         Icon(
@@ -247,7 +247,7 @@ fun NowPlayingScreen(
                                 Player.REPEAT_MODE_ONE -> Icons.Rounded.RepeatOne
                                 else -> Icons.Rounded.Repeat
                             },
-                            contentDescription = "Repeat",
+                            contentDescription = s("Repeat"),
                             tint = if (state.repeatMode != Player.REPEAT_MODE_OFF) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
@@ -261,27 +261,27 @@ fun NowPlayingScreen(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     IconButton(onClick = { PlayerManager.previous() }) {
-                        Icon(Icons.Rounded.SkipPrevious, contentDescription = "Previous", tint = MaterialTheme.colorScheme.onBackground)
+                        Icon(Icons.Rounded.SkipPrevious, contentDescription = s("Previous"), tint = MaterialTheme.colorScheme.onBackground)
                     }
                     IconButton(onClick = { showSpeed = true }) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Icon(Icons.Rounded.Speed, contentDescription = "Speed", tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(18.dp))
+                            Icon(Icons.Rounded.Speed, contentDescription = s("Speed"), tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(4.dp))
                             Text("${state.speed}x", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                     TextButton(onClick = { showLyrics = true }) {
-                        Text("Lyrics", color = MaterialTheme.colorScheme.primary)
+                        Text(s("Lyrics"), color = MaterialTheme.colorScheme.primary)
                     }
                     IconButton(onClick = { showSleep = true }) {
                         Icon(
                             Icons.Rounded.Timer,
-                            contentDescription = "Sleep timer",
+                            contentDescription = s("Sleep timer"),
                             tint = if (sleepEnd != null) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                     IconButton(onClick = { PlayerManager.next() }) {
-                        Icon(Icons.Rounded.SkipNext, contentDescription = "Next", tint = MaterialTheme.colorScheme.onBackground)
+                        Icon(Icons.Rounded.SkipNext, contentDescription = s("Next"), tint = MaterialTheme.colorScheme.onBackground)
                     }
                 }
 
@@ -305,7 +305,7 @@ fun NowPlayingScreen(
     if (showQueue) {
         ModalBottomSheet(onDismissRequest = { showQueue = false }, sheetState = rememberModalBottomSheetState()) {
             Column(modifier = Modifier.padding(horizontal = 20.dp)) {
-                Text("Queue", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onBackground)
+                Text(s("Queue"), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onBackground)
                 Spacer(Modifier.height(10.dp))
                 LazyColumn(modifier = Modifier.height(360.dp)) {
                     items(state.queue.size) { index ->
@@ -333,7 +333,7 @@ fun NowPlayingScreen(
                                 )
                                 Text(entry.artist, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
                             }
-                            TextButton(onClick = { PlayerManager.removeFromQueue(index) }) { Text("Remove") }
+                            TextButton(onClick = { PlayerManager.removeFromQueue(index) }) { Text(s("Remove")) }
                         }
                     }
                 }
@@ -345,7 +345,7 @@ fun NowPlayingScreen(
     if (showLyrics) {
         ModalBottomSheet(onDismissRequest = { showLyrics = false }, sheetState = rememberModalBottomSheetState()) {
             Column(modifier = Modifier.padding(horizontal = 22.dp)) {
-                Text("Lyrics", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onBackground)
+                Text(s("Lyrics"), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onBackground)
                 Spacer(Modifier.height(10.dp))
                 val current = lyrics
                 if (current == null) {
@@ -382,7 +382,7 @@ fun NowPlayingScreen(
     if (showSleep) {
         ModalBottomSheet(onDismissRequest = { showSleep = false }, sheetState = rememberModalBottomSheetState()) {
             Column(modifier = Modifier.padding(horizontal = 22.dp)) {
-                Text("Sleep timer", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onBackground)
+                Text(s("Sleep timer"), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onBackground)
                 Spacer(Modifier.height(8.dp))
                 listOf(5, 10, 15, 30, 45, 60, 90).forEach { minutes ->
                     Text(
@@ -400,7 +400,7 @@ fun NowPlayingScreen(
                 }
                 if (sleepEnd != null) {
                     Text(
-                        "Cancel timer",
+                        s("Cancel timer"),
                         style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.primary,
                         modifier = Modifier
@@ -420,7 +420,7 @@ fun NowPlayingScreen(
     if (showSpeed) {
         ModalBottomSheet(onDismissRequest = { showSpeed = false }, sheetState = rememberModalBottomSheetState()) {
             Column(modifier = Modifier.padding(horizontal = 22.dp)) {
-                Text("Playback speed", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onBackground)
+                Text(s("Playback speed"), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onBackground)
                 Spacer(Modifier.height(8.dp))
                 listOf(0.5f, 0.75f, 1f, 1.25f, 1.5f, 1.75f, 2f).forEach { speed ->
                     Text(

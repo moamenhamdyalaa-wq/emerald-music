@@ -49,7 +49,7 @@ import com.emerald.music.data.PlaylistStore
 import com.emerald.music.data.Prefs
 import com.emerald.music.data.Song
 
-private val TABS = listOf("Songs", "Albums", "Artists", "Folders", "Playlists", "Favourites")
+private val TAB_KEYS = listOf("Songs", "Albums", "Artists", "Folders", "Playlists", "Favourites")
 
 @Composable
 fun LibraryScreen(
@@ -68,6 +68,7 @@ fun LibraryScreen(
 ) {
     val songs by repo.songs.collectAsState()
     val favs by prefs.favourites.collectAsState()
+    val tabs = TAB_KEYS.map { s(it) }
     val sortMode by prefs.sortMode.collectAsState()
     val userPlaylists by playlists.playlists.collectAsState()
 
@@ -85,7 +86,7 @@ fun LibraryScreen(
 
     Column(modifier = Modifier.fillMaxSize()) {
         Text(
-            text = "Library",
+            text = s("Library"),
             style = MaterialTheme.typography.headlineMedium,
             color = MaterialTheme.colorScheme.onBackground,
             modifier = Modifier.padding(start = 20.dp, top = 18.dp, end = 20.dp, bottom = 8.dp)
@@ -94,7 +95,7 @@ fun LibraryScreen(
         OutlinedTextField(
             value = query,
             onValueChange = { query = it },
-            placeholder = { Text("Search songs, artists, albums") },
+            placeholder = { Text(s("Search songs, artists, albums")) },
             singleLine = true,
             shape = RoundedCornerShape(18.dp),
             modifier = Modifier
@@ -106,7 +107,7 @@ fun LibraryScreen(
             contentPadding = PaddingValues(horizontal = 20.dp, vertical = 10.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            items(TABS.size) { index ->
+            items(tabs.size) { index ->
                 val selected = tab == index
                 Box(
                     modifier = Modifier
@@ -115,7 +116,7 @@ fun LibraryScreen(
                         .padding(horizontal = 14.dp, vertical = 8.dp)
                 ) {
                     Text(
-                        text = TABS[index],
+                        text = tabs[index],
                         style = MaterialTheme.typography.titleSmall,
                         color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -131,17 +132,17 @@ fun LibraryScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "${filtered.size} songs",
+                    text = songsText(filtered.size),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.weight(1f)
                 )
                 Box {
                     IconButton(onClick = { showSort = true }) {
-                        Icon(Icons.Rounded.Sort, contentDescription = "Sort", tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Icon(Icons.Rounded.Sort, contentDescription = s("Sort"), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     DropdownMenu(expanded = showSort, onDismissRequest = { showSort = false }) {
-                        listOf("name" to "Name", "artist" to "Artist", "album" to "Album", "date" to "Date added", "duration" to "Duration")
+                        listOf("name" to s("Name"), "artist" to s("Artist"), "album" to s("Album"), "date" to s("Date added"), "duration" to s("Duration"))
                             .forEach { (key, label) ->
                                 DropdownMenuItem(
                                     text = { Text(if (sortMode == key) "✓ $label" else label) },
@@ -171,7 +172,7 @@ fun LibraryScreen(
                             IconButton(onClick = { prefs.toggleFavourite(song.id) }) {
                                 Icon(
                                     imageVector = if (favs.contains(song.id)) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
-                                    contentDescription = "Favourite",
+                                    contentDescription = s("Favourite"),
                                     tint = if (favs.contains(song.id)) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.size(20.dp)
                                 )
@@ -192,7 +193,7 @@ fun LibraryScreen(
                         Spacer(Modifier.width(14.dp))
                         Column {
                             Text(album.name, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onBackground, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                            Text("${album.artist} · ${album.songCount} songs", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(album.artist + " · " + songsText(album.songCount), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                 }
@@ -213,7 +214,7 @@ fun LibraryScreen(
                         Spacer(Modifier.width(14.dp))
                         Column {
                             Text(artist.name, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onBackground)
-                            Text("${artist.albumCount} albums · ${artist.songCount} songs", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(albumsText(artist.albumCount) + " · " + songsText(artist.songCount), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                 }
@@ -238,7 +239,7 @@ fun LibraryScreen(
                         Spacer(Modifier.width(14.dp))
                         Column {
                             Text(folder.name, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onBackground)
-                            Text("${folder.songCount} songs", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(songsText(folder.songCount), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                 }
@@ -267,7 +268,7 @@ fun LibraryScreen(
                             Spacer(Modifier.width(14.dp))
                             Column {
                                 Text(playlist.name, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onBackground)
-                                Text("${playlist.songIds.size} songs", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Text(songsText(playlist.songIds.size), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                         }
                     }
@@ -276,7 +277,7 @@ fun LibraryScreen(
                 else -> {
                     val favourites = songs.filter { favs.contains(it.id) }
                     if (favourites.isEmpty()) {
-                        item { EmptyState("No favourites yet", "Tap the heart on any song to keep it here.") }
+                        item { EmptyState(s("No favourites yet"), s("Tap the heart on any song to keep it here.")) }
                     }
                     items(favourites) { song ->
                         SongRow(
@@ -286,7 +287,7 @@ fun LibraryScreen(
                             onMore = { actionSong = song },
                             trailing = {
                                 IconButton(onClick = { prefs.toggleFavourite(song.id) }) {
-                                    Icon(Icons.Rounded.Favorite, contentDescription = "Favourite", tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
+                                    Icon(Icons.Rounded.Favorite, contentDescription = s("Favourite"), tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
                                 }
                             }
                         )
@@ -302,16 +303,16 @@ fun LibraryScreen(
             title = { Text(song.title, maxLines = 1, overflow = TextOverflow.Ellipsis) },
             text = {
                 Column {
-                    Text("Play next", modifier = Modifier.fillMaxWidth().clickable {
+                    Text(s("Play next"), modifier = Modifier.fillMaxWidth().clickable {
                         onPlaySongs(listOf(song), 0)
                         actionSong = null
                     }.padding(vertical = 12.dp))
-                    Text("Add to queue", modifier = Modifier.fillMaxWidth().clickable {
+                    Text(s("Add to queue"), modifier = Modifier.fillMaxWidth().clickable {
                         addToQueue(song)
                         actionSong = null
                     }.padding(vertical = 12.dp))
                     Text(
-                        if (favs.contains(song.id)) "Remove from favourites" else "Add to favourites",
+                        if (favs.contains(song.id)) s("Remove from favourites") else s("Add to favourites"),
                         modifier = Modifier.fillMaxWidth().clickable {
                             prefs.toggleFavourite(song.id)
                             actionSong = null
@@ -320,7 +321,7 @@ fun LibraryScreen(
                 }
             },
             confirmButton = {
-                TextButton(onClick = { actionSong = null }) { Text("Close") }
+                TextButton(onClick = { actionSong = null }) { Text(s("Close")) }
             }
         )
     }
@@ -328,13 +329,13 @@ fun LibraryScreen(
     if (newPlaylistDialog) {
         AlertDialog(
             onDismissRequest = { newPlaylistDialog = false },
-            title = { Text("New playlist") },
+            title = { Text(s("New playlist")) },
             text = {
                 OutlinedTextField(
                     value = newPlaylistName,
                     onValueChange = { newPlaylistName = it },
                     singleLine = true,
-                    placeholder = { Text("Playlist name") }
+                    placeholder = { Text(s("Playlist name")) }
                 )
             },
             confirmButton = {
@@ -342,10 +343,10 @@ fun LibraryScreen(
                     if (newPlaylistName.isNotBlank()) onCreatePlaylist(newPlaylistName.trim())
                     newPlaylistName = ""
                     newPlaylistDialog = false
-                }) { Text("Create") }
+                }) { Text(s("Create")) }
             },
             dismissButton = {
-                TextButton(onClick = { newPlaylistDialog = false }) { Text("Cancel") }
+                TextButton(onClick = { newPlaylistDialog = false }) { Text(s("Cancel")) }
             }
         )
     }

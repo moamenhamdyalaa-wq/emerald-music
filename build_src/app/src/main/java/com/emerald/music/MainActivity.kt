@@ -66,13 +66,20 @@ import com.emerald.music.ui.LibraryScreen
 import com.emerald.music.ui.NowPlayingScreen
 import com.emerald.music.ui.PlaylistDetailScreen
 import com.emerald.music.ui.SettingsScreen
+import com.emerald.music.ui.s
+import com.emerald.music.ui.UpdateBanner
+import com.emerald.music.ui.UpdateProgress
 import com.emerald.music.ui.formatTime
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContent { AppRoot() }
+        setContent {
+            val app = applicationContext as EmeraldApp
+            val lang by app.prefs.language.collectAsState()
+            com.emerald.music.ui.AppLocale(lang) { AppRoot() }
+        }
     }
 }
 
@@ -99,6 +106,8 @@ fun AppRoot() {
     val stack = remember { mutableStateListOf<Screen>(Screen.Home) }
     var showPlayer by remember { mutableStateOf(false) }
     var hasPermission by remember { mutableStateOf(checkAudioPermission(context)) }
+    val updateState by com.emerald.music.update.UpdateManager.state.collectAsState()
+    var dismissedUpdate by remember { mutableStateOf(false) }
 
     val permissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions()
@@ -115,6 +124,10 @@ fun AppRoot() {
         PlayerManager.setCrossfade(app.prefs.crossfadeMs.value)
     }
 
+    LaunchedEffect(Unit) {
+        com.emerald.music.update.UpdateManager.check(BuildConfig.VERSION_NAME)
+    }
+
     LaunchedEffect(hasPermission) {
         if (hasPermission) app.repository.scan()
     }
@@ -129,6 +142,31 @@ fun AppRoot() {
         Box(modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
             val current = stack.last()
             val bottomPadding = PaddingValues(bottom = 148.dp)
+
+            if (!dismissedUpdate) {
+                Column(
+                    modifier = Modifier
+                        .align(Alignment.TopCenter)
+                        .fillMaxWidth()
+                        .padding(top = 6.dp)
+                ) {
+                    UpdateBanner(
+                        state = updateState,
+                        onUpdate = {
+                            scope.launch {
+                                val rel = (com.emerald.music.update.UpdateManager.state.value
+                                    as? com.emerald.music.update.UpdateManager.State.Available)?.release
+                                if (rel != null) {
+                                    val file = com.emerald.music.update.UpdateManager.download(context, rel)
+                                    if (file != null) com.emerald.music.update.UpdateManager.install(context, file)
+                                }
+                            }
+                        },
+                        onDismiss = { dismissedUpdate = true }
+                    )
+                    UpdateProgress(updateState)
+                }
+            }
 
             when (current) {
                 Screen.Home -> HomeScreen(
@@ -304,7 +342,7 @@ private fun MiniPlayer(state: PlayerUiState, onOpen: () -> Unit) {
                 Spacer(Modifier.width(12.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        state.title.ifBlank { "Now playing" },
+                        state.title.ifBlank { s("Now playing") },
                         style = MaterialTheme.typography.titleSmall,
                         color = MaterialTheme.colorScheme.onSurface,
                         maxLines = 1,
@@ -328,7 +366,7 @@ private fun MiniPlayer(state: PlayerUiState, onOpen: () -> Unit) {
                 ) {
                     Icon(
                         imageVector = if (state.isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
-                        contentDescription = "Play pause",
+                        contentDescription = s("Play pause"),
                         tint = Color.Black,
                         modifier = Modifier.size(20.dp)
                     )
@@ -341,7 +379,7 @@ private fun MiniPlayer(state: PlayerUiState, onOpen: () -> Unit) {
                         .clickable { PlayerManager.next() },
                     contentAlignment = Alignment.Center
                 ) {
-                    Icon(Icons.Rounded.SkipNext, contentDescription = "Next", tint = MaterialTheme.colorScheme.onSurface)
+                    Icon(Icons.Rounded.SkipNext, contentDescription = s("Next"), tint = MaterialTheme.colorScheme.onSurface)
                 }
             }
         }
@@ -356,9 +394,9 @@ private fun BottomBar(current: Screen, onSelect: (Screen) -> Unit) {
             .padding(horizontal = 16.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        BottomItem("Home", Icons.Rounded.Home, current is Screen.Home) { onSelect(Screen.Home) }
-        BottomItem("Library", Icons.Rounded.LibraryMusic, current is Screen.Library || current is Screen.Folders || current is Screen.Playlists || current is Screen.Favourites) { onSelect(Screen.Library) }
-        BottomItem("Settings", Icons.Rounded.Settings, current is Screen.Settings || current is Screen.Equalizer) { onSelect(Screen.Settings) }
+        BottomItem(s("Home"), Icons.Rounded.Home, current is Screen.Home) { onSelect(Screen.Home) }
+        BottomItem(s("Library"), Icons.Rounded.LibraryMusic, current is Screen.Library || current is Screen.Folders || current is Screen.Playlists || current is Screen.Favourites) { onSelect(Screen.Library) }
+        BottomItem(s("Settings"), Icons.Rounded.Settings, current is Screen.Settings || current is Screen.Equalizer) { onSelect(Screen.Settings) }
     }
 }
 

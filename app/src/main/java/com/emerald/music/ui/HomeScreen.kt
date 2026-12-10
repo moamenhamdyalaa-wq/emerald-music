@@ -88,21 +88,21 @@ fun HomeScreen(
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Emerald Music",
+                        text = s("Emerald Music"),
                         style = MaterialTheme.typography.displaySmall,
                         color = MaterialTheme.colorScheme.onBackground
                     )
                     Text(
-                        text = "أهلاً بيك · ${songs.size} أغنية في مكتبتك",
+                        text = if (arabic()) "أهلاً بيك · ${songs.size} أغنية في مكتبتك" else "Welcome · " + songsText(songs.size) + " in your library",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
                 IconButton(onClick = onOpenSearch) {
-                    Icon(Icons.Rounded.Search, contentDescription = "Search", tint = MaterialTheme.colorScheme.onBackground)
+                    Icon(Icons.Rounded.Search, contentDescription = s("Search"), tint = MaterialTheme.colorScheme.onBackground)
                 }
                 IconButton(onClick = onOpenSettings) {
-                    Icon(Icons.Rounded.Settings, contentDescription = "Settings", tint = MaterialTheme.colorScheme.onBackground)
+                    Icon(Icons.Rounded.Settings, contentDescription = s("Settings"), tint = MaterialTheme.colorScheme.onBackground)
                 }
             }
         }
@@ -112,25 +112,25 @@ fun HomeScreen(
                 contentPadding = PaddingValues(horizontal = 20.dp, vertical = 8.dp),
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                item { IconPill(Icons.Rounded.Favorite, "Favourites", onOpenFavourites) }
-                item { IconPill(Icons.Rounded.PlaylistPlay, "Playlists", onOpenPlaylists) }
-                item { IconPill(Icons.Rounded.Folder, "Folders", onOpenFolders) }
-                item { IconPill(Icons.Rounded.Equalizer, "Equalizer", onOpenEqualizer) }
+                item { IconPill(Icons.Rounded.Favorite, s("Favourites"), onOpenFavourites) }
+                item { IconPill(Icons.Rounded.PlaylistPlay, s("Playlists"), onOpenPlaylists) }
+                item { IconPill(Icons.Rounded.Folder, s("Folders"), onOpenFolders) }
+                item { IconPill(Icons.Rounded.Equalizer, s("Equalizer"), onOpenEqualizer) }
             }
         }
 
         if (songs.isEmpty()) {
             item {
                 EmptyState(
-                    title = "No music yet",
-                    subtitle = "Copy songs to your phone and pull to rescan from Settings.",
+                    title = s("No music yet"),
+                    subtitle = s("Copy songs to your phone and pull to rescan from Settings."),
                     padding = PaddingValues(32.dp)
                 )
             }
         }
 
         if (recentSongs.isNotEmpty()) {
-            item { SectionTitle("Recently played", "Play all") { onPlaySongs(recentSongs, 0) } }
+            item { SectionTitle(s("Recently played"), s("Play all")) { onPlaySongs(recentSongs, 0) } }
             item {
                 LazyRow(
                     contentPadding = PaddingValues(horizontal = 20.dp),
@@ -149,7 +149,7 @@ fun HomeScreen(
         }
 
         if (mostPlayed.isNotEmpty()) {
-            item { SectionTitle("Most played") }
+            item { SectionTitle(s("Most played")) }
             item {
                 LazyRow(
                     contentPadding = PaddingValues(horizontal = 20.dp),
@@ -168,7 +168,7 @@ fun HomeScreen(
         }
 
         if (recentlyAdded.isNotEmpty()) {
-            item { SectionTitle("Recently added") }
+            item { SectionTitle(s("Recently added")) }
             items(recentlyAdded) { song ->
                 SongRow(
                     song = song,
@@ -179,7 +179,7 @@ fun HomeScreen(
         }
 
         if (userPlaylists.isNotEmpty()) {
-            item { SectionTitle("Your playlists", "See all", onOpenPlaylists) }
+            item { SectionTitle(s("Your playlists"), s("See all"), onOpenPlaylists) }
             item {
                 LazyRow(
                     contentPadding = PaddingValues(horizontal = 20.dp),
@@ -188,7 +188,7 @@ fun HomeScreen(
                     items(userPlaylists) { playlist ->
                         AlbumCard(
                             title = playlist.name,
-                            subtitle = "${playlist.songIds.size} songs",
+                            subtitle = songsText(playlist.songIds.size),
                             artworkUri = playlist.coverUri,
                             onClick = { onOpenPlaylist(playlist.id) }
                         )
@@ -198,7 +198,7 @@ fun HomeScreen(
         }
 
         if (albums.isNotEmpty()) {
-            item { SectionTitle("Albums") }
+            item { SectionTitle(s("Albums")) }
             item {
                 LazyRow(
                     contentPadding = PaddingValues(horizontal = 20.dp),
@@ -239,9 +239,9 @@ fun HomeScreen(
                     }
                     Spacer(Modifier.width(14.dp))
                     Column {
-                        Text("Sound studio", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
+                        Text(s("Sound studio"), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
                         Text(
-                            "Equalizer, bass boost and virtualizer",
+                            s("Equalizer, bass boost and virtualizer"),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1,

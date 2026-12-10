@@ -61,7 +61,7 @@ fun DetailHeader(
 ) {
     Column(modifier = Modifier.fillMaxWidth().padding(20.dp)) {
         IconButton(onClick = onBack, modifier = Modifier.size(36.dp)) {
-            Icon(Icons.Rounded.ArrowBack, contentDescription = "Back", tint = MaterialTheme.colorScheme.onBackground)
+            Icon(Icons.Rounded.ArrowBack, contentDescription = s("Back"), tint = MaterialTheme.colorScheme.onBackground)
         }
         Spacer(Modifier.height(10.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -94,7 +94,7 @@ fun DetailHeader(
                     ) {
                         Icon(Icons.Rounded.PlayArrow, contentDescription = null, tint = Color.Black, modifier = Modifier.size(20.dp))
                         Spacer(Modifier.width(6.dp))
-                        Text("Play", style = MaterialTheme.typography.titleSmall, color = Color.Black)
+                        Text(s("Play"), style = MaterialTheme.typography.titleSmall, color = Color.Black)
                     }
                     if (onShuffle != null) {
                         Row(
@@ -107,7 +107,7 @@ fun DetailHeader(
                         ) {
                             Icon(Icons.Rounded.Shuffle, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(6.dp))
-                            Text("Shuffle", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onBackground)
+                            Text(s("Shuffle"), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onBackground)
                         }
                     }
                 }
@@ -134,8 +134,8 @@ fun AlbumDetailScreen(
     ) {
         item {
             DetailHeader(
-                title = songs.firstOrNull()?.album ?: "Album",
-                subtitle = "${songs.firstOrNull()?.artist ?: ""} · ${songs.size} songs",
+                title = songs.firstOrNull()?.album ?: s("Album"),
+                subtitle = (songs.firstOrNull()?.artist ?: "") + " · " + songsText(songs.size),
                 artworkUri = songs.firstOrNull()?.artworkUri?.toString(),
                 onBack = onBack,
                 onPlayAll = { onPlaySongs(songs, 0) },
@@ -181,7 +181,7 @@ fun ArtistDetailScreen(
         item {
             DetailHeader(
                 title = artistName,
-                subtitle = "${songs.size} songs",
+                subtitle = songsText(songs.size),
                 artworkUri = songs.firstOrNull()?.artworkUri?.toString(),
                 onBack = onBack,
                 onPlayAll = { onPlaySongs(songs, 0) },
@@ -214,8 +214,8 @@ fun FolderDetailScreen(
     ) {
         item {
             DetailHeader(
-                title = songs.firstOrNull()?.folderName ?: "Folder",
-                subtitle = "${songs.size} songs · $path",
+                title = songs.firstOrNull()?.folderName ?: s("Folder"),
+                subtitle = songsText(songs.size) + " · $path",
                 artworkUri = songs.firstOrNull()?.artworkUri?.toString(),
                 onBack = onBack,
                 onPlayAll = { onPlaySongs(songs, 0) },
@@ -249,7 +249,7 @@ fun PlaylistDetailScreen(
     var nameDraft by remember { mutableStateOf("") }
 
     if (playlist == null) {
-        EmptyState("Playlist not found", "It may have been deleted.")
+        EmptyState(s("Playlist not found"), s("It may have been deleted."))
         return
     }
 
@@ -260,7 +260,7 @@ fun PlaylistDetailScreen(
         item {
             DetailHeader(
                 title = playlist.name,
-                subtitle = "${songs.size} songs",
+                subtitle = songsText(songs.size),
                 artworkUri = playlist.coverUri ?: songs.firstOrNull()?.artworkUri?.toString(),
                 onBack = onBack,
                 onPlayAll = { onPlaySongs(songs, 0) },
@@ -275,12 +275,12 @@ fun PlaylistDetailScreen(
                 TextButton(onClick = {
                     nameDraft = playlist.name
                     showRename = true
-                }) { Text("Rename") }
-                TextButton(onClick = { playlists.delete(playlist.id); onBack() }) { Text("Delete") }
+                }) { Text(s("Rename")) }
+                TextButton(onClick = { playlists.delete(playlist.id); onBack() }) { Text(s("Delete")) }
             }
         }
         if (songs.isEmpty()) {
-            item { EmptyState("Empty playlist", "Long-press a song in your library to add it here.") }
+            item { EmptyState(s("Empty playlist"), s("Long-press a song in your library to add it here.")) }
         }
         items(songs) { song ->
             val index = songs.indexOf(song)
@@ -298,15 +298,15 @@ fun PlaylistDetailScreen(
                 IconButton(onClick = {
                     if (index > 0) playlists.moveSong(playlist.id, index, index - 1)
                 }) {
-                    Icon(Icons.Rounded.ArrowUpward, contentDescription = "Move up", tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(18.dp))
+                    Icon(Icons.Rounded.ArrowUpward, contentDescription = s("Move up"), tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(18.dp))
                 }
                 IconButton(onClick = {
                     if (index < songs.size - 1) playlists.moveSong(playlist.id, index, index + 1)
                 }) {
-                    Icon(Icons.Rounded.ArrowDownward, contentDescription = "Move down", tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(18.dp))
+                    Icon(Icons.Rounded.ArrowDownward, contentDescription = s("Move down"), tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(18.dp))
                 }
                 IconButton(onClick = { playlists.removeSong(playlist.id, song.id) }) {
-                    Icon(Icons.Rounded.Delete, contentDescription = "Remove", tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(18.dp))
+                    Icon(Icons.Rounded.Delete, contentDescription = s("Remove"), tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(18.dp))
                 }
             }
         }
@@ -315,7 +315,7 @@ fun PlaylistDetailScreen(
     if (showRename) {
         AlertDialog(
             onDismissRequest = { showRename = false },
-            title = { Text("Rename playlist") },
+            title = { Text(s("Rename playlist")) },
             text = {
                 OutlinedTextField(
                     value = nameDraft,
@@ -327,9 +327,9 @@ fun PlaylistDetailScreen(
                 TextButton(onClick = {
                     if (nameDraft.isNotBlank()) playlists.rename(playlist.id, nameDraft.trim())
                     showRename = false
-                }) { Text("Save") }
+                }) { Text(s("Save")) }
             },
-            dismissButton = { TextButton(onClick = { showRename = false }) { Text("Cancel") } }
+            dismissButton = { TextButton(onClick = { showRename = false }) { Text(s("Cancel")) } }
         )
     }
 }

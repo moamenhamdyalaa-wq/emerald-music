@@ -203,6 +203,7 @@ com.emerald.music:drawable/media3_icon_bookmark_filled = 0x7f04000c
 com.emerald.music:id/action0 = 0x7f050021
 com.emerald.music:string/m3c_dropdown_menu_expanded = 0x7f090051
 com.emerald.music:id/accessibility_custom_action_8 = 0x7f05001f
+com.emerald.music:xml/file_paths = 0x7f0c0000
 com.emerald.music:id/accessibility_custom_action_6 = 0x7f05001d
 com.emerald.music:id/accessibility_custom_action_2 = 0x7f05000d
 com.emerald.music:id/accessibility_custom_action_5 = 0x7f05001c

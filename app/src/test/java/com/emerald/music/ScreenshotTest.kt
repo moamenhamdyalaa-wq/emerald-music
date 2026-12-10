@@ -1,12 +1,8 @@
 package com.emerald.music
 
 import android.content.Context
-import android.graphics.Bitmap
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.ui.graphics.asAndroidBitmap
-import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createComposeRule
-import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import com.emerald.music.data.MusicRepository
@@ -22,6 +18,8 @@ import com.emerald.music.ui.LibraryScreen
 import com.emerald.music.ui.NowPlayingScreen
 import com.emerald.music.ui.SettingsScreen
 import org.junit.Rule
+import androidx.compose.ui.test.onRoot
+import com.github.takahirom.roborazzi.captureRoboImage
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -38,12 +36,11 @@ class ScreenshotTest {
     val rule = createComposeRule()
 
     private fun save(name: String) {
-        val bitmap = rule.onRoot().captureToImage().asAndroidBitmap()
+        rule.mainClock.autoAdvance = false
+        rule.mainClock.advanceTimeBy(600)
         val dir = File("../screenshots")
         dir.mkdirs()
-        File(dir, "$name.png").outputStream().use { out ->
-            bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)
-        }
+        rule.onRoot().captureRoboImage(File(dir, "$name.png").absolutePath)
     }
 
     private fun context(): Context = ApplicationProvider.getApplicationContext()

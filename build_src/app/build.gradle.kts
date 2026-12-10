@@ -12,8 +12,13 @@ android {
         applicationId = "com.emerald.music"
         minSdk = 24
         targetSdk = 34
-        versionCode = 1
-        versionName = "1.0"
+        val appVersion = file("version.txt").readText().trim()
+        versionCode = appVersion.split(".").let {
+            (it.getOrNull(0)?.toIntOrNull() ?: 1) * 10000 +
+                (it.getOrNull(1)?.toIntOrNull() ?: 0) * 100 +
+                (it.getOrNull(2)?.toIntOrNull() ?: 0)
+        }
+        versionName = appVersion
         vectorDrawables { useSupportLibrary = true }
     }
 
@@ -40,7 +45,7 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     kotlinOptions { jvmTarget = "17" }
-    buildFeatures { compose = true }
+    buildFeatures { compose = true; buildConfig = true }
     packaging { resources { excludes += "/META-INF/{AL2.0,LGPL2.1}" } }
     lint { abortOnError = false }
     testOptions { unitTests { isIncludeAndroidResources = true } }
@@ -66,4 +71,11 @@ dependencies {
     testImplementation("androidx.test:core:1.6.1")
     testImplementation("androidx.compose.ui:ui-test-junit4")
     debugImplementation("androidx.compose.ui:ui-test-manifest")
+    testImplementation("io.github.takahirom.roborazzi:roborazzi:1.26.0")
+    testImplementation("io.github.takahirom.roborazzi:roborazzi-compose:1.26.0")
+}
+
+tasks.withType<Test>().configureEach {
+    systemProperty("roborazzi.test.record", "true")
+    systemProperty("roborazzi.test.verify", "false")
 }

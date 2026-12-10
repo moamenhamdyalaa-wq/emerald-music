@@ -19,6 +19,9 @@ class Prefs(context: Context) {
     private val _sortMode = MutableStateFlow(sp.getString(KEY_SORT, "name") ?: "name")
     val sortMode: StateFlow<String> = _sortMode
 
+    private val _language = MutableStateFlow(sp.getString(KEY_LANG, "system") ?: "system")
+    val language: StateFlow<String> = _language
+
     private val _crossfadeMs = MutableStateFlow(sp.getInt(KEY_CROSSFADE, 0))
     val crossfadeMs: StateFlow<Int> = _crossfadeMs
 
@@ -33,6 +36,11 @@ class Prefs(context: Context) {
     fun setDarkTheme(dark: Boolean) {
         sp.edit().putBoolean(KEY_DARK, dark).apply()
         _darkTheme.value = dark
+    }
+
+    fun setLanguage(lang: String) {
+        sp.edit().putString(KEY_LANG, lang).apply()
+        _language.value = lang
     }
 
     fun setSortMode(mode: String) {
@@ -88,6 +96,7 @@ class Prefs(context: Context) {
     }
 
     companion object {
+        private const val KEY_LANG = "language"
         private const val KEY_DARK = "dark_theme"
         private const val KEY_FAVS = "favourites"
         private const val KEY_SORT = "sort_mode"
