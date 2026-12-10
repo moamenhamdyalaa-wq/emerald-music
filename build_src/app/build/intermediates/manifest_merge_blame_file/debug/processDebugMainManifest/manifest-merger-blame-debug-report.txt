@@ -1,205 +1,208 @@
 1<?xml version="1.0" encoding="utf-8"?>
 2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
 3    package="com.emerald.music"
-4    android:versionCode="10100"
-5    android:versionName="1.1.0" >
+4    android:versionCode="10101"
+5    android:versionName="1.1.1" >
 6
 7    <uses-sdk
 8        android:minSdkVersion="24"
 9        android:targetSdkVersion="34" />
 10
-11    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
-11-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:4:5-83
-11-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:4:22-80
-12    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
-12-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:5:5-75
-12-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:5:22-72
-13    <uses-permission
-13-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:6:5-107
-14        android:name="android.permission.READ_EXTERNAL_STORAGE"
-14-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:6:22-77
-15        android:maxSdkVersion="32" />
-15-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:6:78-104
-16    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
-16-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:7:5-77
-16-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:7:22-74
-17    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
-17-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:8:5-92
-17-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:8:22-89
-18    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+11    <uses-permission android:name="android.permission.INTERNET" />
+11-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:4:5-67
+11-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:4:22-64
+12    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+12-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:5:5-79
+12-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:5:22-76
+13    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+13-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:6:5-83
+13-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:6:22-80
+14    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+14-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:7:5-75
+14-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:7:22-72
+15    <uses-permission
+15-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:8:5-107
+16        android:name="android.permission.READ_EXTERNAL_STORAGE"
+16-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:8:22-77
+17        android:maxSdkVersion="32" />
+17-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:8:78-104
+18    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
 18-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:9:5-77
 18-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:9:22-74
-19    <uses-permission android:name="android.permission.WAKE_LOCK" />
-19-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:10:5-68
-19-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:10:22-65
-20    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
-20-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:11:5-80
-20-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:11:22-77
-21    <uses-permission android:name="android.permission.RECORD_AUDIO" />
-21-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:12:5-71
-21-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:12:22-68
-22    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-22-->[androidx.media3:media3-common:1.4.1] /home/runner/.gradle/caches/8.9/transforms/d85571d21fb871f3528a448714d30d12/transformed/media3-common-1.4.1/AndroidManifest.xml:22:5-79
-22-->[androidx.media3:media3-common:1.4.1] /home/runner/.gradle/caches/8.9/transforms/d85571d21fb871f3528a448714d30d12/transformed/media3-common-1.4.1/AndroidManifest.xml:22:22-76
-23
-24    <permission
-24-->[androidx.core:core:1.13.1] /home/runner/.gradle/caches/8.9/transforms/edf6a85aac8860e65fd47bc53ffce79c/transformed/core-1.13.1/AndroidManifest.xml:22:5-24:47
-25        android:name="com.emerald.music.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
-25-->[androidx.core:core:1.13.1] /home/runner/.gradle/caches/8.9/transforms/edf6a85aac8860e65fd47bc53ffce79c/transformed/core-1.13.1/AndroidManifest.xml:23:9-81
-26        android:protectionLevel="signature" />
-26-->[androidx.core:core:1.13.1] /home/runner/.gradle/caches/8.9/transforms/edf6a85aac8860e65fd47bc53ffce79c/transformed/core-1.13.1/AndroidManifest.xml:24:9-44
-27
-28    <uses-permission android:name="com.emerald.music.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
-28-->[androidx.core:core:1.13.1] /home/runner/.gradle/caches/8.9/transforms/edf6a85aac8860e65fd47bc53ffce79c/transformed/core-1.13.1/AndroidManifest.xml:26:5-97
-28-->[androidx.core:core:1.13.1] /home/runner/.gradle/caches/8.9/transforms/edf6a85aac8860e65fd47bc53ffce79c/transformed/core-1.13.1/AndroidManifest.xml:26:22-94
-29
-30    <application
-30-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:14:5-51:19
-31        android:name="com.emerald.music.EmeraldApp"
-31-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:15:9-35
-32        android:allowBackup="true"
-32-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:16:9-35
-33        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
-33-->[androidx.core:core:1.13.1] /home/runner/.gradle/caches/8.9/transforms/edf6a85aac8860e65fd47bc53ffce79c/transformed/core-1.13.1/AndroidManifest.xml:28:18-86
-34        android:debuggable="true"
-35        android:extractNativeLibs="false"
-36        android:icon="@mipmap/ic_launcher"
-36-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:17:9-43
-37        android:label="@string/app_name"
-37-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:18:9-41
-38        android:supportsRtl="true"
-38-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:19:9-35
-39        android:theme="@style/Theme.Emerald" >
-39-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:20:9-45
-40        <activity
-40-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:22:9-32:20
-41            android:name="com.emerald.music.MainActivity"
-41-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:23:13-41
-42            android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
-42-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:26:13-81
-43            android:exported="true"
-43-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:24:13-36
-44            android:launchMode="singleTop"
-44-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:25:13-43
-45            android:theme="@style/Theme.Emerald" >
-45-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:27:13-49
-46            <intent-filter>
-46-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:28:13-31:29
-47                <action android:name="android.intent.action.MAIN" />
-47-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:29:17-69
-47-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:29:25-66
-48
-49                <category android:name="android.intent.category.LAUNCHER" />
-49-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:30:17-77
-49-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:30:27-74
-50            </intent-filter>
-51        </activity>
-52
-53        <service
-53-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:34:9-41:19
-54            android:name="com.emerald.music.playback.PlaybackService"
-54-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:35:13-53
-55            android:exported="true"
-55-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:36:13-36
-56            android:foregroundServiceType="mediaPlayback" >
-56-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:37:13-58
-57            <intent-filter>
-57-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:38:13-40:29
-58                <action android:name="androidx.media3.session.MediaSessionService" />
-58-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:39:17-86
-58-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:39:25-83
-59            </intent-filter>
-60        </service>
-61
-62        <provider
-63            android:name="androidx.core.content.FileProvider"
-63-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:43:13-62
-64            android:authorities="com.emerald.music.fileprovider"
-64-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:44:13-64
-65            android:exported="false"
-65-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:45:13-37
-66            android:grantUriPermissions="true" >
-66-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:46:13-47
-67            <meta-data
-67-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:47:13-49:54
-68                android:name="android.support.FILE_PROVIDER_PATHS"
-68-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:48:17-67
-69                android:resource="@xml/file_paths" />
-69-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:49:17-51
-70        </provider>
-71
-72        <activity
-72-->[androidx.compose.ui:ui-test-manifest:1.7.0] /home/runner/.gradle/caches/8.9/transforms/0f882ac39c5f1974ac74c09f981d74de/transformed/ui-test-manifest-1.7.0/AndroidManifest.xml:23:9-25:39
-73            android:name="androidx.activity.ComponentActivity"
-73-->[androidx.compose.ui:ui-test-manifest:1.7.0] /home/runner/.gradle/caches/8.9/transforms/0f882ac39c5f1974ac74c09f981d74de/transformed/ui-test-manifest-1.7.0/AndroidManifest.xml:24:13-63
-74            android:exported="true" />
-74-->[androidx.compose.ui:ui-test-manifest:1.7.0] /home/runner/.gradle/caches/8.9/transforms/0f882ac39c5f1974ac74c09f981d74de/transformed/ui-test-manifest-1.7.0/AndroidManifest.xml:25:13-36
-75
-76        <provider
-76-->[androidx.emoji2:emoji2:1.3.0] /home/runner/.gradle/caches/8.9/transforms/d79cabeef606013cbf435f9c4d61626e/transformed/emoji2-1.3.0/AndroidManifest.xml:24:9-32:20
-77            android:name="androidx.startup.InitializationProvider"
-77-->[androidx.emoji2:emoji2:1.3.0] /home/runner/.gradle/caches/8.9/transforms/d79cabeef606013cbf435f9c4d61626e/transformed/emoji2-1.3.0/AndroidManifest.xml:25:13-67
-78            android:authorities="com.emerald.music.androidx-startup"
-78-->[androidx.emoji2:emoji2:1.3.0] /home/runner/.gradle/caches/8.9/transforms/d79cabeef606013cbf435f9c4d61626e/transformed/emoji2-1.3.0/AndroidManifest.xml:26:13-68
-79            android:exported="false" >
-79-->[androidx.emoji2:emoji2:1.3.0] /home/runner/.gradle/caches/8.9/transforms/d79cabeef606013cbf435f9c4d61626e/transformed/emoji2-1.3.0/AndroidManifest.xml:27:13-37
-80            <meta-data
-80-->[androidx.emoji2:emoji2:1.3.0] /home/runner/.gradle/caches/8.9/transforms/d79cabeef606013cbf435f9c4d61626e/transformed/emoji2-1.3.0/AndroidManifest.xml:29:13-31:52
-81                android:name="androidx.emoji2.text.EmojiCompatInitializer"
-81-->[androidx.emoji2:emoji2:1.3.0] /home/runner/.gradle/caches/8.9/transforms/d79cabeef606013cbf435f9c4d61626e/transformed/emoji2-1.3.0/AndroidManifest.xml:30:17-75
-82                android:value="androidx.startup" />
-82-->[androidx.emoji2:emoji2:1.3.0] /home/runner/.gradle/caches/8.9/transforms/d79cabeef606013cbf435f9c4d61626e/transformed/emoji2-1.3.0/AndroidManifest.xml:31:17-49
-83            <meta-data
-83-->[androidx.lifecycle:lifecycle-process:2.8.4] /home/runner/.gradle/caches/8.9/transforms/e2bd420513daecae3d9e91b6a6922ddb/transformed/lifecycle-process-2.8.4/AndroidManifest.xml:29:13-31:52
-84                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
-84-->[androidx.lifecycle:lifecycle-process:2.8.4] /home/runner/.gradle/caches/8.9/transforms/e2bd420513daecae3d9e91b6a6922ddb/transformed/lifecycle-process-2.8.4/AndroidManifest.xml:30:17-78
-85                android:value="androidx.startup" />
-85-->[androidx.lifecycle:lifecycle-process:2.8.4] /home/runner/.gradle/caches/8.9/transforms/e2bd420513daecae3d9e91b6a6922ddb/transformed/lifecycle-process-2.8.4/AndroidManifest.xml:31:17-49
-86            <meta-data
-86-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/d2aefd2cb89684d533696a09fb639a97/transformed/profileinstaller-1.3.1/AndroidManifest.xml:29:13-31:52
-87                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
-87-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/d2aefd2cb89684d533696a09fb639a97/transformed/profileinstaller-1.3.1/AndroidManifest.xml:30:17-85
-88                android:value="androidx.startup" />
-88-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/d2aefd2cb89684d533696a09fb639a97/transformed/profileinstaller-1.3.1/AndroidManifest.xml:31:17-49
-89        </provider>
-90
-91        <receiver
-91-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/d2aefd2cb89684d533696a09fb639a97/transformed/profileinstaller-1.3.1/AndroidManifest.xml:34:9-52:20
-92            android:name="androidx.profileinstaller.ProfileInstallReceiver"
-92-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/d2aefd2cb89684d533696a09fb639a97/transformed/profileinstaller-1.3.1/AndroidManifest.xml:35:13-76
-93            android:directBootAware="false"
-93-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/d2aefd2cb89684d533696a09fb639a97/transformed/profileinstaller-1.3.1/AndroidManifest.xml:36:13-44
-94            android:enabled="true"
-94-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/d2aefd2cb89684d533696a09fb639a97/transformed/profileinstaller-1.3.1/AndroidManifest.xml:37:13-35
-95            android:exported="true"
-95-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/d2aefd2cb89684d533696a09fb639a97/transformed/profileinstaller-1.3.1/AndroidManifest.xml:38:13-36
-96            android:permission="android.permission.DUMP" >
-96-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/d2aefd2cb89684d533696a09fb639a97/transformed/profileinstaller-1.3.1/AndroidManifest.xml:39:13-57
-97            <intent-filter>
-97-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/d2aefd2cb89684d533696a09fb639a97/transformed/profileinstaller-1.3.1/AndroidManifest.xml:40:13-42:29
-98                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
-98-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/d2aefd2cb89684d533696a09fb639a97/transformed/profileinstaller-1.3.1/AndroidManifest.xml:41:17-91
-98-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/d2aefd2cb89684d533696a09fb639a97/transformed/profileinstaller-1.3.1/AndroidManifest.xml:41:25-88
-99            </intent-filter>
-100            <intent-filter>
-100-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/d2aefd2cb89684d533696a09fb639a97/transformed/profileinstaller-1.3.1/AndroidManifest.xml:43:13-45:29
-101                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
-101-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/d2aefd2cb89684d533696a09fb639a97/transformed/profileinstaller-1.3.1/AndroidManifest.xml:44:17-85
-101-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/d2aefd2cb89684d533696a09fb639a97/transformed/profileinstaller-1.3.1/AndroidManifest.xml:44:25-82
-102            </intent-filter>
-103            <intent-filter>
-103-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/d2aefd2cb89684d533696a09fb639a97/transformed/profileinstaller-1.3.1/AndroidManifest.xml:46:13-48:29
-104                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
-104-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/d2aefd2cb89684d533696a09fb639a97/transformed/profileinstaller-1.3.1/AndroidManifest.xml:47:17-88
-104-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/d2aefd2cb89684d533696a09fb639a97/transformed/profileinstaller-1.3.1/AndroidManifest.xml:47:25-85
-105            </intent-filter>
-106            <intent-filter>
-106-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/d2aefd2cb89684d533696a09fb639a97/transformed/profileinstaller-1.3.1/AndroidManifest.xml:49:13-51:29
-107                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
-107-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/d2aefd2cb89684d533696a09fb639a97/transformed/profileinstaller-1.3.1/AndroidManifest.xml:50:17-95
-107-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/d2aefd2cb89684d533696a09fb639a97/transformed/profileinstaller-1.3.1/AndroidManifest.xml:50:25-92
-108            </intent-filter>
-109        </receiver>
-110    </application>
-111
-112</manifest>
+19    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+19-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:10:5-92
+19-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:10:22-89
+20    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+20-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:11:5-77
+20-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:11:22-74
+21    <uses-permission android:name="android.permission.WAKE_LOCK" />
+21-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:12:5-68
+21-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:12:22-65
+22    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+22-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:13:5-80
+22-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:13:22-77
+23    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+23-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:14:5-71
+23-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:14:22-68
+24
+25    <permission
+25-->[androidx.core:core:1.13.1] /home/runner/.gradle/caches/8.9/transforms/edf6a85aac8860e65fd47bc53ffce79c/transformed/core-1.13.1/AndroidManifest.xml:22:5-24:47
+26        android:name="com.emerald.music.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+26-->[androidx.core:core:1.13.1] /home/runner/.gradle/caches/8.9/transforms/edf6a85aac8860e65fd47bc53ffce79c/transformed/core-1.13.1/AndroidManifest.xml:23:9-81
+27        android:protectionLevel="signature" />
+27-->[androidx.core:core:1.13.1] /home/runner/.gradle/caches/8.9/transforms/edf6a85aac8860e65fd47bc53ffce79c/transformed/core-1.13.1/AndroidManifest.xml:24:9-44
+28
+29    <uses-permission android:name="com.emerald.music.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+29-->[androidx.core:core:1.13.1] /home/runner/.gradle/caches/8.9/transforms/edf6a85aac8860e65fd47bc53ffce79c/transformed/core-1.13.1/AndroidManifest.xml:26:5-97
+29-->[androidx.core:core:1.13.1] /home/runner/.gradle/caches/8.9/transforms/edf6a85aac8860e65fd47bc53ffce79c/transformed/core-1.13.1/AndroidManifest.xml:26:22-94
+30
+31    <application
+31-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:16:5-53:19
+32        android:name="com.emerald.music.EmeraldApp"
+32-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:17:9-35
+33        android:allowBackup="true"
+33-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:18:9-35
+34        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+34-->[androidx.core:core:1.13.1] /home/runner/.gradle/caches/8.9/transforms/edf6a85aac8860e65fd47bc53ffce79c/transformed/core-1.13.1/AndroidManifest.xml:28:18-86
+35        android:debuggable="true"
+36        android:extractNativeLibs="false"
+37        android:icon="@mipmap/ic_launcher"
+37-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:19:9-43
+38        android:label="@string/app_name"
+38-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:20:9-41
+39        android:supportsRtl="true"
+39-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:21:9-35
+40        android:theme="@style/Theme.Emerald" >
+40-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:22:9-45
+41        <activity
+41-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:24:9-34:20
+42            android:name="com.emerald.music.MainActivity"
+42-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:25:13-41
+43            android:configChanges="orientation|screenSize|keyboardHidden|uiMode"
+43-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:28:13-81
+44            android:exported="true"
+44-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:26:13-36
+45            android:launchMode="singleTop"
+45-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:27:13-43
+46            android:theme="@style/Theme.Emerald" >
+46-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:29:13-49
+47            <intent-filter>
+47-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:30:13-33:29
+48                <action android:name="android.intent.action.MAIN" />
+48-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:31:17-69
+48-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:31:25-66
+49
+50                <category android:name="android.intent.category.LAUNCHER" />
+50-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:32:17-77
+50-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:32:27-74
+51            </intent-filter>
+52        </activity>
+53
+54        <service
+54-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:36:9-43:19
+55            android:name="com.emerald.music.playback.PlaybackService"
+55-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:37:13-53
+56            android:exported="true"
+56-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:38:13-36
+57            android:foregroundServiceType="mediaPlayback" >
+57-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:39:13-58
+58            <intent-filter>
+58-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:40:13-42:29
+59                <action android:name="androidx.media3.session.MediaSessionService" />
+59-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:41:17-86
+59-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:41:25-83
+60            </intent-filter>
+61        </service>
+62
+63        <provider
+64            android:name="androidx.core.content.FileProvider"
+64-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:45:13-62
+65            android:authorities="com.emerald.music.fileprovider"
+65-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:46:13-64
+66            android:exported="false"
+66-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:47:13-37
+67            android:grantUriPermissions="true" >
+67-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:48:13-47
+68            <meta-data
+68-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:49:13-51:54
+69                android:name="android.support.FILE_PROVIDER_PATHS"
+69-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:50:17-67
+70                android:resource="@xml/file_paths" />
+70-->/home/runner/work/emerald-music/emerald-music/build_src/app/src/main/AndroidManifest.xml:51:17-51
+71        </provider>
+72
+73        <activity
+73-->[androidx.compose.ui:ui-test-manifest:1.7.0] /home/runner/.gradle/caches/8.9/transforms/0f882ac39c5f1974ac74c09f981d74de/transformed/ui-test-manifest-1.7.0/AndroidManifest.xml:23:9-25:39
+74            android:name="androidx.activity.ComponentActivity"
+74-->[androidx.compose.ui:ui-test-manifest:1.7.0] /home/runner/.gradle/caches/8.9/transforms/0f882ac39c5f1974ac74c09f981d74de/transformed/ui-test-manifest-1.7.0/AndroidManifest.xml:24:13-63
+75            android:exported="true" />
+75-->[androidx.compose.ui:ui-test-manifest:1.7.0] /home/runner/.gradle/caches/8.9/transforms/0f882ac39c5f1974ac74c09f981d74de/transformed/ui-test-manifest-1.7.0/AndroidManifest.xml:25:13-36
+76
+77        <provider
+77-->[androidx.emoji2:emoji2:1.3.0] /home/runner/.gradle/caches/8.9/transforms/d79cabeef606013cbf435f9c4d61626e/transformed/emoji2-1.3.0/AndroidManifest.xml:24:9-32:20
+78            android:name="androidx.startup.InitializationProvider"
+78-->[androidx.emoji2:emoji2:1.3.0] /home/runner/.gradle/caches/8.9/transforms/d79cabeef606013cbf435f9c4d61626e/transformed/emoji2-1.3.0/AndroidManifest.xml:25:13-67
+79            android:authorities="com.emerald.music.androidx-startup"
+79-->[androidx.emoji2:emoji2:1.3.0] /home/runner/.gradle/caches/8.9/transforms/d79cabeef606013cbf435f9c4d61626e/transformed/emoji2-1.3.0/AndroidManifest.xml:26:13-68
+80            android:exported="false" >
+80-->[androidx.emoji2:emoji2:1.3.0] /home/runner/.gradle/caches/8.9/transforms/d79cabeef606013cbf435f9c4d61626e/transformed/emoji2-1.3.0/AndroidManifest.xml:27:13-37
+81            <meta-data
+81-->[androidx.emoji2:emoji2:1.3.0] /home/runner/.gradle/caches/8.9/transforms/d79cabeef606013cbf435f9c4d61626e/transformed/emoji2-1.3.0/AndroidManifest.xml:29:13-31:52
+82                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+82-->[androidx.emoji2:emoji2:1.3.0] /home/runner/.gradle/caches/8.9/transforms/d79cabeef606013cbf435f9c4d61626e/transformed/emoji2-1.3.0/AndroidManifest.xml:30:17-75
+83                android:value="androidx.startup" />
+83-->[androidx.emoji2:emoji2:1.3.0] /home/runner/.gradle/caches/8.9/transforms/d79cabeef606013cbf435f9c4d61626e/transformed/emoji2-1.3.0/AndroidManifest.xml:31:17-49
+84            <meta-data
+84-->[androidx.lifecycle:lifecycle-process:2.8.4] /home/runner/.gradle/caches/8.9/transforms/e2bd420513daecae3d9e91b6a6922ddb/transformed/lifecycle-process-2.8.4/AndroidManifest.xml:29:13-31:52
+85                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+85-->[androidx.lifecycle:lifecycle-process:2.8.4] /home/runner/.gradle/caches/8.9/transforms/e2bd420513daecae3d9e91b6a6922ddb/transformed/lifecycle-process-2.8.4/AndroidManifest.xml:30:17-78
+86                android:value="androidx.startup" />
+86-->[androidx.lifecycle:lifecycle-process:2.8.4] /home/runner/.gradle/caches/8.9/transforms/e2bd420513daecae3d9e91b6a6922ddb/transformed/lifecycle-process-2.8.4/AndroidManifest.xml:31:17-49
+87            <meta-data
+87-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/d2aefd2cb89684d533696a09fb639a97/transformed/profileinstaller-1.3.1/AndroidManifest.xml:29:13-31:52
+88                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+88-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/d2aefd2cb89684d533696a09fb639a97/transformed/profileinstaller-1.3.1/AndroidManifest.xml:30:17-85
+89                android:value="androidx.startup" />
+89-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/d2aefd2cb89684d533696a09fb639a97/transformed/profileinstaller-1.3.1/AndroidManifest.xml:31:17-49
+90        </provider>
+91
+92        <receiver
+92-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/d2aefd2cb89684d533696a09fb639a97/transformed/profileinstaller-1.3.1/AndroidManifest.xml:34:9-52:20
+93            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+93-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/d2aefd2cb89684d533696a09fb639a97/transformed/profileinstaller-1.3.1/AndroidManifest.xml:35:13-76
+94            android:directBootAware="false"
+94-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/d2aefd2cb89684d533696a09fb639a97/transformed/profileinstaller-1.3.1/AndroidManifest.xml:36:13-44
+95            android:enabled="true"
+95-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/d2aefd2cb89684d533696a09fb639a97/transformed/profileinstaller-1.3.1/AndroidManifest.xml:37:13-35
+96            android:exported="true"
+96-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/d2aefd2cb89684d533696a09fb639a97/transformed/profileinstaller-1.3.1/AndroidManifest.xml:38:13-36
+97            android:permission="android.permission.DUMP" >
+97-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/d2aefd2cb89684d533696a09fb639a97/transformed/profileinstaller-1.3.1/AndroidManifest.xml:39:13-57
+98            <intent-filter>
+98-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/d2aefd2cb89684d533696a09fb639a97/transformed/profileinstaller-1.3.1/AndroidManifest.xml:40:13-42:29
+99                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+99-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/d2aefd2cb89684d533696a09fb639a97/transformed/profileinstaller-1.3.1/AndroidManifest.xml:41:17-91
+99-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/d2aefd2cb89684d533696a09fb639a97/transformed/profileinstaller-1.3.1/AndroidManifest.xml:41:25-88
+100            </intent-filter>
+101            <intent-filter>
+101-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/d2aefd2cb89684d533696a09fb639a97/transformed/profileinstaller-1.3.1/AndroidManifest.xml:43:13-45:29
+102                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+102-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/d2aefd2cb89684d533696a09fb639a97/transformed/profileinstaller-1.3.1/AndroidManifest.xml:44:17-85
+102-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/d2aefd2cb89684d533696a09fb639a97/transformed/profileinstaller-1.3.1/AndroidManifest.xml:44:25-82
+103            </intent-filter>
+104            <intent-filter>
+104-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/d2aefd2cb89684d533696a09fb639a97/transformed/profileinstaller-1.3.1/AndroidManifest.xml:46:13-48:29
+105                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+105-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/d2aefd2cb89684d533696a09fb639a97/transformed/profileinstaller-1.3.1/AndroidManifest.xml:47:17-88
+105-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/d2aefd2cb89684d533696a09fb639a97/transformed/profileinstaller-1.3.1/AndroidManifest.xml:47:25-85
+106            </intent-filter>
+107            <intent-filter>
+107-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/d2aefd2cb89684d533696a09fb639a97/transformed/profileinstaller-1.3.1/AndroidManifest.xml:49:13-51:29
+108                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+108-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/d2aefd2cb89684d533696a09fb639a97/transformed/profileinstaller-1.3.1/AndroidManifest.xml:50:17-95
+108-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/runner/.gradle/caches/8.9/transforms/d2aefd2cb89684d533696a09fb639a97/transformed/profileinstaller-1.3.1/AndroidManifest.xml:50:25-92
+109            </intent-filter>
+110        </receiver>
+111    </application>
+112
+113</manifest>

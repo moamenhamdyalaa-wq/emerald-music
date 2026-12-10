@@ -171,4 +171,35 @@ class ScreenshotTest {
         }
         save("settings")
     }
+
+    @Test
+    fun arabicHome() {
+        val repo = MusicRepository(context()).apply { seedForTest(sampleSongs()) }
+        val prefs = Prefs(context())
+        val playlists = PlaylistStore(context())
+        rule.setContent {
+            com.emerald.music.ui.AppLocale("ar") {
+                EmeraldTheme(darkTheme = true) {
+                    GradientBackdrop {
+                        HomeScreen(
+                            repo = repo,
+                            prefs = prefs,
+                            playlists = playlists,
+                            onPlaySongs = { _, _ -> },
+                            onOpenAlbum = { },
+                            onOpenPlaylist = { },
+                            onOpenFavourites = { },
+                            onOpenPlaylists = { },
+                            onOpenFolders = { },
+                            onOpenEqualizer = { },
+                            onOpenSearch = { },
+                            onOpenSettings = { },
+                            bottomPadding = PaddingValues(0.dp)
+                        )
+                    }
+                }
+            }
+        }
+        save("home-arabic")
+    }
 }

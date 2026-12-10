@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -143,13 +144,8 @@ fun AppRoot() {
             val current = stack.last()
             val bottomPadding = PaddingValues(bottom = 148.dp)
 
-            if (!dismissedUpdate) {
-                Column(
-                    modifier = Modifier
-                        .align(Alignment.TopCenter)
-                        .fillMaxWidth()
-                        .padding(top = 6.dp)
-                ) {
+            Column(modifier = Modifier.fillMaxSize()) {
+                if (!dismissedUpdate) {
                     UpdateBanner(
                         state = updateState,
                         onUpdate = {
@@ -166,8 +162,7 @@ fun AppRoot() {
                     )
                     UpdateProgress(updateState)
                 }
-            }
-
+                Box(modifier = Modifier.weight(1f)) {
             when (current) {
                 Screen.Home -> HomeScreen(
                     repo = app.repository,
@@ -295,9 +290,11 @@ fun AppRoot() {
                     bottomPadding = bottomPadding
                 )
             }
+                }
+            }
 
             Column(
-                modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth()
+                modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().navigationBarsPadding()
             ) {
                 if (playerState.hasTrack) {
                     MiniPlayer(

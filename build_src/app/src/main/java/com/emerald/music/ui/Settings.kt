@@ -67,7 +67,7 @@ fun SettingsScreen(
             start = 20.dp,
             end = 20.dp,
             top = 18.dp,
-            bottom = bottomPadding.calculateBottomPadding() + 24.dp
+            bottom = bottomPadding.calculateBottomPadding() + 48.dp
         )
     ) {
         item {
@@ -159,7 +159,7 @@ fun SettingsScreen(
         }
 
         item {
-            SettingRow(s("Library"), songsText(songs.size) + " · " + (if (lastCount >= 0) "$lastCount" else s("not scanned yet"))) {
+            SettingRow(s("Library"), songsText(songs.size) + " · " + (if (lastCount >= 0) s("last scan found") + " $lastCount" else s("not scanned yet"))) {
                 TextButton(onClick = { scope.launch { repo.scan() } }, enabled = !scanning) {
                     Text(if (scanning) s("Scanning…") else s("Rescan"))
                 }
@@ -170,7 +170,7 @@ fun SettingsScreen(
             Column(modifier = Modifier.padding(vertical = 8.dp)) {
                 Text(s("Crossfade"), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onBackground)
                 Text(
-                    if (crossfade == 0) s("Off") else "${crossfade / 1000} seconds fade between tracks",
+                    if (crossfade == 0) s("Off") else secondsText(crossfade / 1000),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -195,7 +195,7 @@ fun SettingsScreen(
         item {
             SettingRow(
                 s("Sleep timer"),
-                if (sleepEnd == null) "Not running" else s("Stops playback automatically")
+                if (sleepEnd == null) s("Not running") else s("Stops playback automatically")
             ) {
                 TextButton(onClick = {
                     if (sleepEnd == null) PlayerManager.startSleepTimer(30) else PlayerManager.cancelSleepTimer()
@@ -210,7 +210,7 @@ fun SettingsScreen(
         item {
             Spacer(Modifier.height(20.dp))
             Text(
-                "Emerald Music 1.0\nLocal playback only. No account, no tracking, nothing leaves your phone.",
+                s("Emerald Music") + " " + com.emerald.music.BuildConfig.VERSION_NAME + "\n" + s("Local playback only. No account, no tracking, nothing leaves your phone."),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -253,7 +253,7 @@ fun EqualizerScreen(
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 20.dp)
-            .padding(bottom = bottomPadding.calculateBottomPadding() + 24.dp)
+            .padding(bottom = bottomPadding.calculateBottomPadding() + 48.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) {

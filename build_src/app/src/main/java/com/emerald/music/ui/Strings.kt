@@ -121,6 +121,10 @@ private val ar: Map<String, String> = mapOf(
     "Retry" to "إعادة المحاولة",
     "What's new" to "ما الجديد",
     "not scanned yet" to "لم يتم الفحص بعد",
+    "Not running" to "غير مُشغّل",
+    "Local playback only. No account, no tracking, nothing leaves your phone." to "تشغيل محلي فقط. بدون حساب، بدون تتبع، ولا شيء يخرج من هاتفك.",
+    "Download failed" to "فشل التنزيل",
+    "Could not reach the update server" to "تعذّر الوصول لسيرفر التحديثات",
     "last scan found" to "آخر فحص وجد"
 )
 
@@ -149,6 +153,10 @@ fun albumsText(n: Int): String = if (arabic()) "$n ألبوم" else if (n == 1) 
 
 @Composable
 fun playsText(n: Int): String = if (arabic()) "$n تشغيل" else if (n == 1) "1 play" else "$n plays"
+
+@Composable
+fun secondsText(n: Int): String =
+    if (arabic()) "$n ثانية انتقال بين الأغاني" else "$n seconds fade between tracks"
 
 @Composable
 fun minutesText(n: Int): String = if (arabic()) "$n دقيقة" else "$n minutes"
