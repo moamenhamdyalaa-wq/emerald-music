@@ -1,6 +1,8 @@
 name: Build APK
 
 on:
+  push:
+    branches: [ main ]
   workflow_dispatch:
 
 permissions:
@@ -62,7 +64,7 @@ jobs:
       - name: Sync source and screenshots into repo
         continue-on-error: true
         run: |
-          rsync -a --exclude '.git' --exclude 'chunk*.b64' --exclude 'local.properties' --exclude 'build' --exclude '.gradle' --exclude 'build_src' --exclude 'screenshots' build_src/ ./
+          rsync -a --exclude '.git' --exclude 'chunk*.b64' --exclude 'local.properties' --exclude 'build' --exclude '.gradle' --exclude 'build_src' --exclude '.github' --exclude 'screenshots' build_src/ ./
           mkdir -p screenshots
           cp build_src/screenshots/*.png screenshots/ 2>/dev/null || true
           git config user.name "Emerald Build"
